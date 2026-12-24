@@ -1,0 +1,1191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Ranking | Merge Sort</title>
+
+<style>
+:root {
+    --bg: #080d19;
+    --panel: #111c30;
+    --panel2: #0b1526;
+    --border: #253b59;
+    --blue: #38bdf8;
+    --cyan: #67e8f9;
+    --green: #34d399;
+    --purple: #a78bfa;
+    --text: #e8f1ff;
+    --muted: #8fa5c2;
+    --red: #fb7185;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at top, #14294a 0%, transparent 55%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 22px 0 30px;
+}
+
+.tag {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 43px);
+    margin: 12px 0;
+    color: #fff;
+}
+
+h1 span {
+    color: var(--blue);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.panel {
+    background: rgba(17, 28, 48, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+}
+
+.section-title {
+    font-size: 17px;
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::before {
+    content: "";
+    width: 4px;
+    height: 19px;
+    background: var(--blue);
+    border-radius: 5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 150px auto;
+    gap: 10px;
+}
+
+input {
+    width: 100%;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: var(--blue);
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.2);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #087eb5;
+    color: white;
+}
+
+.secondary {
+    background: #243a59;
+    color: white;
+}
+
+.success {
+    background: #115343;
+    color: #6ee7b7;
+}
+
+.danger {
+    background: #492536;
+    color: #fda4af;
+}
+
+.purple {
+    background: #44316e;
+    color: #ddd6fe;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.stat small {
+    color: var(--muted);
+    display: block;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.stat strong {
+    font-size: 25px;
+    color: var(--cyan);
+}
+
+.stat .unit {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 4px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #25364d;
+    font-size: 13px;
+}
+
+th {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+td {
+    color: #dbeafe;
+}
+
+.rank {
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+.score {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.delete-btn {
+    padding: 6px 10px;
+    background: #492536;
+    color: #fda4af;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+.sort-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sort-buttons button {
+    flex: 1;
+}
+
+.sort-buttons .selected {
+    outline: 2px solid var(--cyan);
+}
+
+.visual-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.step-label {
+    color: var(--cyan);
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.step-number {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.message {
+    background: #0a1d32;
+    border: 1px solid #244c70;
+    border-radius: 10px;
+    padding: 14px;
+    color: #c7e8ff;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 48px;
+}
+
+.legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    border-radius: 3px;
+    margin-right: 5px;
+}
+
+.bars {
+    min-height: 230px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(5px, 2vw, 16px);
+    padding: 15px 5px 0;
+    border-bottom: 1px solid #39516e;
+    overflow-x: auto;
+}
+
+.bar-item {
+    flex: 1;
+    min-width: 35px;
+    max-width: 95px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 205px;
+}
+
+.bar-value {
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.bar {
+    width: 75%;
+    min-height: 5px;
+    background: linear-gradient(180deg, #38bdf8, #0875ad);
+    border-radius: 6px 6px 0 0;
+    transition: height .3s ease, background .3s;
+    box-shadow: 0 0 12px rgba(56,189,248,.15);
+}
+
+.bar.active {
+    background: linear-gradient(180deg, #fbbf24, #d97706);
+}
+
+.bar.sorted {
+    background: linear-gradient(180deg, #34d399, #059669);
+}
+
+.bar-name {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 8px;
+    max-width: 75px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.legend-box {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.progress-track {
+    height: 5px;
+    background: #25364d;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    transition: width .2s;
+}
+
+.complexity {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.complexity div {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.complexity small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.complexity strong {
+    color: var(--green);
+    font-size: 19px;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #647b99;
+    font-size: 11px;
+    padding: 15px;
+}
+
+@media(max-width:650px) {
+    body { padding: 12px; }
+    .panel { padding: 16px; }
+    .form-grid { grid-template-columns: 1fr 100px; }
+    .form-grid button { grid-column: 1 / -1; }
+    .stats { gap: 7px; }
+    .stat { padding: 12px; }
+    .stat strong { font-size: 20px; }
+    .complexity { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="tag">DATA STRUCTURES & ALGORITHMS</div>
+    <h1>STUDENT <span>RANKING</span> SYSTEM</h1>
+    <p>Interactive Merge Sort Algorithm Visualization</p>
+</header>
+
+<!-- STUDENT INPUT -->
+<section class="panel">
+    <h2 class="section-title">Student Management</h2>
+
+    <div class="form-grid">
+        <input id="studentName" type="text"
+            placeholder="Enter student name">
+
+        <input id="studentScore" type="number"
+            placeholder="Score (0-100)" min="0" max="100">
+
+        <button class="primary" id="addBtn">+ Add Student</button>
+    </div>
+
+    <div class="button-row">
+        <button class="secondary" id="sampleBtn">Load Sample Data</button>
+        <button class="danger" id="clearBtn">Clear All</button>
+    </div>
+
+    <p class="note">
+        Add students and their scores. Then choose a sorting direction
+        to see how Merge Sort organizes the data.
+    </p>
+</section>
+
+<!-- STATISTICS -->
+<div class="stats">
+    <div class="stat">
+        <small>TOTAL STUDENTS</small>
+        <strong id="totalCount">0</strong>
+        <span class="unit">people</span>
+    </div>
+
+    <div class="stat">
+        <small>HIGHEST SCORE</small>
+        <strong id="highestScore">-</strong>
+        <span class="unit">points</span>
+    </div>
+
+    <div class="stat">
+        <small>AVERAGE SCORE</small>
+        <strong id="averageScore">-</strong>
+        <span class="unit">points</span>
+    </div>
+</div>
+
+<!-- RANKING TABLE -->
+<section class="panel">
+    <h2 class="section-title">Student Scoreboard</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>RANK</th>
+                    <th>STUDENT NAME</th>
+                    <th>SCORE</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- SORTING -->
+<section class="panel">
+    <h2 class="section-title">Sorting Options</h2>
+
+    <div class="sort-buttons">
+        <button class="primary" id="descBtn">
+            Highest → Lowest
+        </button>
+
+        <button class="secondary" id="ascBtn">
+            Lowest → Highest
+        </button>
+    </div>
+
+    <p class="note">
+        Select a sorting direction. The program will use the Merge Sort
+        algorithm to sort student scores.
+    </p>
+</section>
+
+<!-- VISUALIZATION -->
+<section class="panel">
+    <div class="visual-top">
+        <h2 class="section-title" style="margin:0">
+            Merge Sort Visualization
+        </h2>
+
+        <span class="step-number" id="stepNumber">
+            Ready to start
+        </span>
+    </div>
+
+    <div class="message" id="message" aria-live="polite">
+        Add students or load sample data, then click a sorting button.
+    </div>
+
+    <div class="legend">
+        <span><i class="dot" style="background:#38bdf8"></i>Unsorted</span>
+        <span><i class="dot" style="background:#fbbf24"></i>Active</span>
+        <span><i class="dot" style="background:#34d399"></i>Sorted</span>
+    </div>
+
+    <div class="bars" id="bars">
+        <p class="empty">Your visualization will appear here.</p>
+    </div>
+
+    <div class="legend-box">
+        <span>DIVIDE</span>
+        <span>→</span>
+        <span>CONQUER</span>
+        <span>→</span>
+        <span>COMBINE</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="controls">
+        <button class="secondary" id="prevBtn" disabled>
+            ← Previous
+        </button>
+
+        <button class="success" id="playBtn" disabled>
+            ▶ Auto Play
+        </button>
+
+        <button class="primary" id="nextBtn" disabled>
+            Next →
+        </button>
+
+        <button class="purple" id="restartBtn" disabled>
+            ↻ Restart
+        </button>
+    </div>
+</section>
+
+<!-- COMPLEXITY -->
+<section class="panel">
+    <h2 class="section-title">Algorithm Analysis</h2>
+
+    <div class="complexity">
+        <div>
+            <small>BEST CASE</small>
+            <strong>O(n log n)</strong>
+        </div>
+
+        <div>
+            <small>AVERAGE CASE</small>
+            <strong>O(n log n)</strong>
+        </div>
+
+        <div>
+            <small>WORST CASE</small>
+            <strong>O(n log n)</strong>
+        </div>
+    </div>
+
+    <p class="note">
+        Space Complexity: O(n) auxiliary space.
+        Merge Sort is a stable sorting algorithm, meaning that students
+        with equal scores maintain their original relative order.
+    </p>
+</section>
+
+<footer>
+    MERGE SORT • STUDENT RANKING SYSTEM • HTML CSS JAVASCRIPT
+</footer>
+
+</div>
+
+<script>
+// ===================================
+// 1. DATA
+// ===================================
+
+let students = [];
+let trace = [];
+let currentStep = 0;
+let timer = null;
+let sortDirection = "desc";
+let nextId = 1;
+
+const $ = id => document.getElementById(id);
+
+const sampleData = [
+    {name: "Alice", score: 85},
+    {name: "Bob", score: 72},
+    {name: "Charlie", score: 95},
+    {name: "David", score: 60},
+    {name: "Emma", score: 88},
+    {name: "Frank", score: 76},
+    {name: "Grace", score: 92},
+    {name: "Henry", score: 68}
+];
+
+// ===================================
+// 2. STUDENT MANAGEMENT
+// ===================================
+
+function addStudent() {
+    const name = $("studentName").value.trim();
+    const score = $("studentScore").value;
+
+    if (!name) {
+        alert("Please enter a student name.");
+        return;
+    }
+
+    if (score === "" || Number(score) < 0 ||
+        Number(score) > 100) {
+        alert("Please enter a score between 0 and 100.");
+        return;
+    }
+
+    stopAutoPlay();
+
+    students.push({
+        id: nextId++,
+        name: name,
+        score: Number(score)
+    });
+
+    $("studentName").value = "";
+    $("studentScore").value = "";
+
+    refreshData();
+    resetVisualization();
+}
+
+function loadSamples() {
+    stopAutoPlay();
+
+    students = sampleData.map(item => ({
+        id: nextId++,
+        name: item.name,
+        score: item.score
+    }));
+
+    refreshData();
+    resetVisualization();
+}
+
+function clearAll() {
+    stopAutoPlay();
+
+    students = [];
+    trace = [];
+    currentStep = 0;
+
+    refreshData();
+    resetVisualization();
+}
+
+function deleteStudent(id) {
+    stopAutoPlay();
+
+    students = students.filter(student => student.id !== id);
+
+    refreshData();
+    resetVisualization();
+}
+
+// ===================================
+// 3. UPDATE TABLE AND STATISTICS
+// ===================================
+
+function refreshData(displayList = students) {
+    $("totalCount").textContent = students.length;
+
+    if (students.length > 0) {
+        const scores = students.map(s => s.score);
+
+        $("highestScore").textContent = Math.max(...scores);
+
+        const avg = scores.reduce((a,b) => a+b, 0) /
+                    scores.length;
+
+        $("averageScore").textContent = avg.toFixed(1);
+    } else {
+        $("highestScore").textContent = "-";
+        $("averageScore").textContent = "-";
+    }
+
+    const table = $("studentTable");
+    table.innerHTML = "";
+
+    if (displayList.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 4;
+        cell.className = "empty";
+        cell.textContent = "No student data available.";
+
+        row.appendChild(cell);
+        table.appendChild(row);
+        return;
+    }
+
+    displayList.forEach((student, index) => {
+        const row = document.createElement("tr");
+
+        const rank = document.createElement("td");
+        rank.className = "rank";
+        rank.textContent = "#" + (index + 1);
+
+        const name = document.createElement("td");
+        name.textContent = student.name;
+
+        const score = document.createElement("td");
+        score.className = "score";
+        score.textContent = student.score + " / 100";
+
+        const action = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", () => {
+            deleteStudent(student.id);
+        });
+
+        action.appendChild(deleteButton);
+
+        row.append(rank, name, score, action);
+        table.appendChild(row);
+    });
+}
+
+// ===================================
+// 4. MERGE SORT WITH STEP RECORDING
+// ===================================
+
+function generateMergeSort(direction) {
+    const arr = students.map(student => ({...student}));
+    const events = [];
+
+    const compare = (a, b) => {
+        if (direction === "asc") {
+            return a.score <= b.score;
+        }
+
+        return a.score >= b.score;
+    };
+
+    function saveEvent(type, message, array, range, active = []) {
+        events.push({
+            type,
+            message,
+            array: array.map(item => ({...item})),
+            range: range ? [...range] : null,
+            active: [...active]
+        });
+    }
+
+    saveEvent(
+        "start",
+        "Starting with the original student score array.",
+        arr,
+        [0, arr.length - 1]
+    );
+
+    function mergeSort(left, right) {
+        if (left >= right) return;
+
+        const mid = Math.floor((left + right) / 2);
+
+        saveEvent(
+            "divide",
+            `DIVIDE: Split the array from position ${left + 1} to ${right + 1} into two smaller groups.`,
+            arr,
+            [left, right],
+            [mid]
+        );
+
+        mergeSort(left, mid);
+        mergeSort(mid + 1, right);
+
+        merge(left, mid, right);
+    }
+
+    function merge(left, mid, right) {
+        const leftArr = arr.slice(left, mid + 1);
+        const rightArr = arr.slice(mid + 1, right + 1);
+
+        let i = 0;
+        let j = 0;
+        let k = left;
+
+        saveEvent(
+            "merge",
+            `MERGE: Combine two groups containing ${leftArr.length} and ${rightArr.length} students.`,
+            arr,
+            [left, right]
+        );
+
+        while (i < leftArr.length && j < rightArr.length) {
+            saveEvent(
+                "compare",
+                `COMPARE: ${leftArr[i].name} (${leftArr[i].score}) and ${rightArr[j].name} (${rightArr[j].score}).`,
+                arr,
+                [left, right],
+                [k]
+            );
+
+            if (compare(leftArr[i], rightArr[j])) {
+                arr[k] = leftArr[i];
+                i++;
+            } else {
+                arr[k] = rightArr[j];
+                j++;
+            }
+
+            saveEvent(
+                "place",
+                `PLACE: Put ${arr[k].name} (${arr[k].score}) into position ${k + 1}.`,
+                arr,
+                [left, right],
+                [k]
+            );
+
+            k++;
+        }
+
+        while (i < leftArr.length) {
+            arr[k] = leftArr[i];
+            i++;
+
+            saveEvent(
+                "place",
+                `PLACE: Move ${arr[k].name} (${arr[k].score}) into position ${k + 1}.`,
+                arr,
+                [left, right],
+                [k]
+            );
+
+            k++;
+        }
+
+        while (j < rightArr.length) {
+            arr[k] = rightArr[j];
+            j++;
+
+            saveEvent(
+                "place",
+                `PLACE: Move ${arr[k].name} (${arr[k].score}) into position ${k + 1}.`,
+                arr,
+                [left, right],
+                [k]
+            );
+
+            k++;
+        }
+
+        saveEvent(
+            "merged",
+            `COMBINE: Positions ${left + 1} to ${right + 1} are now sorted.`,
+            arr,
+            [left, right]
+        );
+    }
+
+    if (arr.length > 0) {
+        mergeSort(0, arr.length - 1);
+    }
+
+    saveEvent(
+        "complete",
+        "COMPLETE: All students are now sorted successfully!",
+        arr,
+        arr.length ? [0, arr.length - 1] : null
+    );
+
+    return events;
+}
+
+// ===================================
+// 5. START SORTING
+// ===================================
+
+function startSorting(direction) {
+    if (students.length === 0) {
+        alert("Please add students first.");
+        return;
+    }
+
+    stopAutoPlay();
+
+    sortDirection = direction;
+
+    $("descBtn").classList.toggle("selected", direction === "desc");
+    $("ascBtn").classList.toggle("selected", direction === "asc");
+
+    trace = generateMergeSort(direction);
+    currentStep = 0;
+
+    $("prevBtn").disabled = false;
+    $("nextBtn").disabled = false;
+    $("playBtn").disabled = false;
+    $("restartBtn").disabled = false;
+
+    showStep();
+}
+
+// ===================================
+// 6. VISUALIZATION
+// ===================================
+
+function showStep() {
+    if (trace.length === 0) return;
+
+    const event = trace[currentStep];
+
+    $("message").textContent = event.message;
+
+    $("stepNumber").textContent =
+        `STEP ${currentStep + 1} / ${trace.length}`;
+
+    const maxScore = Math.max(
+        1,
+        ...event.array.map(student => student.score)
+    );
+
+    const bars = $("bars");
+    bars.innerHTML = "";
+
+    event.array.forEach((student, index) => {
+        const item = document.createElement("div");
+        item.className = "bar-item";
+
+        const value = document.createElement("div");
+        value.className = "bar-value";
+        value.textContent = student.score;
+
+        const bar = document.createElement("div");
+        bar.className = "bar";
+
+        const height = Math.max(
+            5,
+            (student.score / maxScore) * 155
+        );
+
+        bar.style.height = height + "px";
+
+        const inRange = event.range &&
+            index >= event.range[0] &&
+            index <= event.range[1];
+
+        if (event.active.includes(index)) {
+            bar.classList.add("active");
+        } else if (
+            event.type === "complete" ||
+            (event.type === "merged" && inRange)
+        ) {
+            bar.classList.add("sorted");
+        }
+
+        const name = document.createElement("div");
+        name.className = "bar-name";
+        name.textContent = student.name;
+        name.title = student.name;
+
+        item.append(value, bar, name);
+        bars.appendChild(item);
+    });
+
+    if (event.array.length === 0) {
+        bars.innerHTML = '<p class="empty">No data</p>';
+    }
+
+    const percent = trace.length > 1
+        ? (currentStep / (trace.length - 1)) * 100
+        : 100;
+
+    $("progressFill").style.width = percent + "%";
+
+    $("prevBtn").disabled = currentStep === 0;
+    $("nextBtn").disabled = currentStep === trace.length - 1;
+
+    // Show current order in scoreboard
+    refreshData(event.array);
+
+    if (event.type === "complete") {
+        $("message").textContent =
+            "✓ " + event.message +
+            " The final student ranking is ready.";
+
+        $("playBtn").disabled = true;
+        stopAutoPlay();
+    } else {
+        $("playBtn").disabled = false;
+    }
+}
+
+// ===================================
+// 7. NAVIGATION
+// ===================================
+
+function nextStep() {
+    if (currentStep < trace.length - 1) {
+        currentStep++;
+        showStep();
+    }
+}
+
+function previousStep() {
+    if (currentStep > 0) {
+        currentStep--;
+        showStep();
+    }
+}
+
+function restart() {
+    stopAutoPlay();
+    currentStep = 0;
+    showStep();
+}
+
+// ===================================
+// 8. AUTO PLAY
+// ===================================
+
+function startAutoPlay() {
+    if (trace.length === 0) return;
+
+    if (currentStep >= trace.length - 1) {
+        currentStep = 0;
+        showStep();
+    }
+
+    if (timer) {
+        stopAutoPlay();
+        return;
+    }
+
+    $("playBtn").textContent = "Ⅱ Pause";
+
+    timer = setInterval(() => {
+        if (currentStep < trace.length - 1) {
+            nextStep();
+        } else {
+            stopAutoPlay();
+        }
+    }, 850);
+}
+
+function stopAutoPlay() {
+    if (timer) {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    $("playBtn").textContent = "▶ Auto Play";
+}
+
+// ===================================
+// 9. RESET
+// ===================================
+
+function resetVisualization() {
+    trace = [];
+    currentStep = 0;
+
+    $("stepNumber").textContent = "Ready to start";
+
+    $("message").textContent =
+        "Choose a sorting direction to start Merge Sort.";
+
+    $("bars").innerHTML =
+        '<p class="empty">Your visualization will appear here.</p>';
+
+    $("progressFill").style.width = "0%";
+
+    $("prevBtn").disabled = true;
+    $("nextBtn").disabled = true;
+    $("playBtn").disabled = true;
+    $("restartBtn").disabled = true;
+
+    $("descBtn").classList.remove("selected");
+    $("ascBtn").classList.remove("selected");
+
+    refreshData();
+}
+
+// ===================================
+// 10. EVENT LISTENERS
+// ===================================
+
+$("addBtn").addEventListener("click", addStudent);
+$("sampleBtn").addEventListener("click", loadSamples);
+$("clearBtn").addEventListener("click", clearAll);
+
+$("descBtn").addEventListener("click", () => {
+    startSorting("desc");
+});
+
+$("ascBtn").addEventListener("click", () => {
+    startSorting("asc");
+});
+
+$("nextBtn").addEventListener("click", nextStep);
+$("prevBtn").addEventListener("click", previousStep);
+$("restartBtn").addEventListener("click", restart);
+$("playBtn").addEventListener("click", startAutoPlay);
+
+$("studentScore").addEventListener("keydown", event => {
+    if (event.key === "Enter") addStudent();
+});
+
+$("studentName").addEventListener("keydown", event => {
+    if (event.key === "Enter") addStudent();
+});
+
+// Initial screen
+refreshData();
+resetVisualization();
+
+</script>
+</body>
+</html>
